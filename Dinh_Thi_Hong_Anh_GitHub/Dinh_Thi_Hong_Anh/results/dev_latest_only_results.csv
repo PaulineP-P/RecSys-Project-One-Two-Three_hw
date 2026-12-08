@@ -1,7 +1,0 @@
-Method,Users,Users with future purchases,nDCG@10: all users,nDCG@10: nonempty truth,Runtime,Failed cases
-Popularity,100,11,0.0286,0.2599,whole run,nan
-CBF,100,11,0.0201,0.1827,whole run,nan
-Latest buy,100,11,0.0277,0.2520,whole run,nan
-Latest buy or sell,100,11,0.0271,0.2464,whole run,nan
-Template + TF-IDF (mine),100,11,0.0061,0.0557,0.68 s,0
-"LLM profile + TF-IDF (mine, qwen2.5:1.5b)",100,11,0.0110,0.0998,495.06 s,0

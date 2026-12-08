@@ -1,5 +1,0 @@
-Method,Users,Users with future purchases,nDCG@10: all users,nDCG@10: nonempty truth,Runtime,Failed cases
-Popularity,100,11,0.0286,0.2599,whole run,n/a
-CBF,100,11,0.0201,0.1827,whole run,n/a
-Latest buy,100,11,0.0277,0.2520,whole run,n/a
-Latest buy or sell,100,11,0.0271,0.2464,whole run,n/a
