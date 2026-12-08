@@ -1,0 +1,186 @@
+{
+  "metrics": {
+    "llm_tfidf": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "ndcg_at_10": 0.010194235881789172,
+      "ndcg_at_10_nonempty": 0.403895625636487
+    },
+    "llm_tfidf_no_names": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "ndcg_at_10": 0.007767613929421775,
+      "ndcg_at_10_nonempty": 0.3077528638836908
+    },
+    "template_tfidf": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "ndcg_at_10": 0.0100397387743859,
+      "ndcg_at_10_nonempty": 0.39777445024116936
+    }
+  },
+  "primary_no_name_vs_full_name": {
+    "all_users": {
+      "paired": {
+        "wins": 17,
+        "losses": 44,
+        "ties": 5882,
+        "users": 5943,
+        "mean_difference": -0.0024266219523673967
+      },
+      "improvement": {
+        "a": 0.007767613929421775,
+        "b": 0.010194235881789172,
+        "absolute_difference": -0.002426621952367397,
+        "relative_percent": -23.8038630899475
+      },
+      "bootstrap_user": {
+        "point_estimate": -0.0024266219523673967,
+        "ci95_low": -0.0037903799970759673,
+        "ci95_high": -0.0010941641938520658,
+        "bootstrap_mean": -0.002426573496916582,
+        "bootstrap_se": 0.0006847804386694896,
+        "resamples": 10000,
+        "seed": 42,
+        "n_units": 5943,
+        "method": "paired user bootstrap (users resampled with replacement)"
+      },
+      "bootstrap_cluster_no_name": {
+        "point_estimate": -0.002426621952367396,
+        "ci95_low": -0.004838505125524078,
+        "ci95_high": -0.000897359018726788,
+        "bootstrap_mean": -0.002579299838992667,
+        "bootstrap_se": 0.0010094787934538684,
+        "resamples": 10000,
+        "seed": 42,
+        "n_clusters": 721,
+        "n_users": 5943,
+        "cluster_size_min": 1,
+        "cluster_size_max": 1340,
+        "cluster_size_mean": 8.242718446601941,
+        "method": "cluster bootstrap: resample whole factual_input clusters with replacement; include every user in each drawn cluster; user-weighted numerator/denominator"
+      }
+    },
+    "nonempty_truth": {
+      "paired": {
+        "wins": 17,
+        "losses": 44,
+        "ties": 89,
+        "users": 150,
+        "mean_difference": -0.09614276175279625
+      },
+      "improvement": {
+        "a": 0.3077528638836908,
+        "b": 0.403895625636487,
+        "absolute_difference": -0.09614276175279624,
+        "relative_percent": -23.803863089947495
+      },
+      "bootstrap_user": {
+        "point_estimate": -0.09614276175279625,
+        "ci95_low": -0.15061774064423503,
+        "ci95_high": -0.04665017372747085,
+        "bootstrap_mean": -0.09640957570273949,
+        "bootstrap_se": 0.026299367326588028,
+        "resamples": 10000,
+        "seed": 42,
+        "n_units": 150,
+        "method": "paired user bootstrap (users resampled with replacement)"
+      },
+      "bootstrap_cluster_no_name": {
+        "point_estimate": -0.09614276175279624,
+        "ci95_low": -0.16168887057059897,
+        "ci95_high": -0.04166113831846747,
+        "bootstrap_mean": -0.09778248771559533,
+        "bootstrap_se": 0.03076132725172707,
+        "resamples": 10000,
+        "seed": 42,
+        "n_clusters": 88,
+        "n_users": 150,
+        "cluster_size_min": 1,
+        "cluster_size_max": 14,
+        "cluster_size_mean": 1.7045454545454546,
+        "method": "cluster bootstrap: resample whole factual_input clusters with replacement; include every user in each drawn cluster; user-weighted numerator/denominator"
+      }
+    }
+  },
+  "template_equivalence": {
+    "max_abs_ndcg_difference": 0.0,
+    "identical": true
+  },
+  "secondary_no_name_vs_template": {
+    "all_users": {
+      "paired": {
+        "wins": 17,
+        "losses": 44,
+        "ties": 5882,
+        "users": 5943,
+        "mean_difference": -0.0022721248449641255
+      },
+      "bootstrap_user": {
+        "point_estimate": -0.0022721248449641255,
+        "ci95_low": -0.0035179571458316874,
+        "ci95_high": -0.0010407318844551203,
+        "bootstrap_mean": -0.002268121534546025,
+        "bootstrap_se": 0.0006274484172456805,
+        "resamples": 10000,
+        "seed": 42,
+        "n_units": 5943,
+        "method": "paired user bootstrap (users resampled with replacement)"
+      }
+    },
+    "nonempty_truth": {
+      "paired": {
+        "wins": 17,
+        "losses": 44,
+        "ties": 89,
+        "users": 150,
+        "mean_difference": -0.09002158635747866
+      },
+      "bootstrap_user": {
+        "point_estimate": -0.09002158635747866,
+        "ci95_low": -0.13909241064350503,
+        "ci95_high": -0.04402261144575092,
+        "bootstrap_mean": -0.090433103378195,
+        "bootstrap_se": 0.024066005678356796,
+        "resamples": 10000,
+        "seed": 42,
+        "n_units": 150,
+        "method": "paired user bootstrap (users resampled with replacement)"
+      }
+    }
+  },
+  "cluster_info": {
+    "n_users": 5943,
+    "n_clusters": 721,
+    "singleton_clusters": 427,
+    "cluster_size_min": 1,
+    "cluster_size_max": 1340,
+    "cluster_size_mean": 8.242718446601941,
+    "largest_cluster_share": 0.22547534915026082,
+    "nonempty_truth_clusters": 88
+  },
+  "metadata": {
+    "generated_utc": "2026-12-02T09:59:53.584740+00:00",
+    "script": "hw3_ablation/compare_ablation.py",
+    "reference_dir": "outputs/llm_sparse_full",
+    "ablation_dir": "outputs/hw3_ablation_no_names_full",
+    "reference_git_head": null,
+    "ablation_git_head": "0f2e5ee65104b6f1da321f1ffeec492c6a5886d9",
+    "data_dir": "${FAR_TRANS_DATA}",
+    "data_sha256": {
+      "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+      "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+      "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+      "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+    },
+    "cutoff": "2021-06-01",
+    "end_exclusive": "2021-07-01",
+    "evaluated_users": 5943,
+    "nonempty_truth_users": 150,
+    "empty_truth_users": 5793,
+    "seed": 42,
+    "resamples": 10000,
+    "estimand": "user-weighted mean paired per-user nDCG@10 difference (llm_tfidf_no_names - llm_tfidf)",
+    "crosscheck_max_abs_diff_vs_ablation_per_user": 0.0
+  }
+}
