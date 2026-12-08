@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen3-1.7B-GGUF",
+  "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "weights_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 192,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "baseline_seconds": 13.565769500011811,
+  "preparation_seconds": 5.681650499987882,
+  "ranking_loop_seconds": 269.7159509000048,
+  "generation_seconds": 269.43907370005036,
+  "generation_tokens": 3093,
+  "sparse_top10_order_changed": 23,
+  "sparse_top10_set_changed": 18,
+  "sparse_paired_delta": 0.0,
+  "sparse_bootstrap_ci": [
+    0.0,
+    0.0
+  ],
+  "zero_templates": 0,
+  "replay": false,
+  "sparse_users": 54,
+  "fallback_count": 0,
+  "wall_seconds_including_server_startup": 306.7904015999957
+}
