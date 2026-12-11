@@ -38,17 +38,17 @@ def known(value):
     return 'unknown' if text in ('', 'Not_Available', 'nan') else text
 
 
-def asset_document(asset, cutoff):
+def asset_document(asset, cutoff, fields=FIELDS):
     timestamp = str(asset.get('timestamp', ''))[:10]
     row = {} if timestamp and timestamp >= cutoff else asset
-    return ' '.join(f'{label}={known(row.get(key))}' for label, key in FIELDS)
+    return ' '.join(f'{label}={known(row.get(key))}' for label, key in fields)
 
 
-def user_summary(counts, assets, cutoff):
+def user_summary(counts, assets, cutoff, fields=FIELDS):
     pairs = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
     clauses = [f'past_buy_count={sum(counts.values())} distinct_assets={len(pairs)}']
     for isin, count in pairs:
-        clauses.append(f'buy_count={count} {asset_document(assets.get(isin, {}), cutoff)}')
+        clauses.append(f'buy_count={count} {asset_document(assets.get(isin, {}), cutoff, fields)}')
     return ' '.join(clauses)
 
 
