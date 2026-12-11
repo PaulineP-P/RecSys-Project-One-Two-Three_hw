@@ -1,0 +1,23 @@
+{
+  "submission": "qwen_named_sparse_latest_buy",
+  "control": "template_named_sparse_latest_buy",
+  "cutoff": "2021-09-01",
+  "users_sha256": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+  "protocol_id": "far-trans-gsb-fkn-final-433-v1",
+  "short_history": [1, 3],
+  "long_history": "course Latest Buy, then course popularity",
+  "model": "qwen3-1.7b-q8",
+  "gguf_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "hf_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "llama_cpp_build": "b12904",
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 192,
+  "max_words": 60,
+  "enable_thinking": false,
+  "invalid_response": "use the named deterministic profile for empty, truncated or overlength text; transport errors stop the run",
+  "threads": 6,
+  "context": 2048,
+  "slots": 1,
+  "selection": "Chosen from June evidence before running September evaluation. Keep instrument names and compare the user-side Qwen intervention with its matched control. Latest Buy was the strongest June baseline and handles histories outside the study group."
+}

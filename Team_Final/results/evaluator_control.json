@@ -1,0 +1,15 @@
+{
+  "method": "template_named_sparse_latest_buy",
+  "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+  "predictions_sha256": "406a0f549ad0d5b9b81b53b5d7f4e0b5be8f11a8724321876fac2f0c47a21978",
+  "excluded_rows": {
+    "reconstructed_initial_position_rows": 38019
+  },
+  "metrics": {
+    "users": 433,
+    "nonempty_truth_users": 433,
+    "empty_truth_users": 0,
+    "ndcg_at_10": 0.5028180461613639,
+    "ndcg_at_10_nonempty": 0.5028180461613639
+  }
+}

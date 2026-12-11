@@ -1,0 +1,24 @@
+{
+  "method": "qwen_named_sparse_latest_buy",
+  "policy_sha256": "b9c945908ff1e9b9da795850a30186792f02e450d43eac71e38ab59f3ed48457",
+  "counts": {
+    "long_users": 417,
+    "sparse_users": 16,
+    "generated": 8,
+    "invalid_generations": 0,
+    "fallback_users": 0,
+    "cache_hits": 8,
+    "ordered_top10_changed": 16,
+    "top10_set_changed": 14
+  },
+  "end_to_end_seconds": 74.65106400003424,
+  "preprocessing_seconds": 12.765356500050984,
+  "training_seconds": 0,
+  "eligible_assets": 785,
+  "users": 433,
+  "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "llama_version": "version: 1.1.0-dev (build 12904, commit b7a59f3f5)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "python": "3.12.10",
+  "predictions_sha256": "fd2701de0001de29295b5d078e40ff755c04bc7b5a0a05a67b77db7aa6a9ce80",
+  "control_sha256": "406a0f549ad0d5b9b81b53b5d7f4e0b5be8f11a8724321876fac2f0c47a21978"
+}

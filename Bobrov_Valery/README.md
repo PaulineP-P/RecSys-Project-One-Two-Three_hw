@@ -13,7 +13,7 @@ The teaching cohort contains 100 users with purchases before 1 June 2021. Of the
 | 30 days | 11 | 0.0201 | 0.0201 | 0.1827 | 0.1827 |
 | 90 days | 20 | 0.0500 | 0.0500 | 0.2501 | 0.2501 |
 
-Both windows use the same users, catalog and frozen rankings. The primary mean counts users without an eligible future purchase as zero. Each comparison file includes all seven methods and the short-history subgroup. These results belong to the June development cohort. The final team benchmark uses a separate 500-user protocol.
+Both windows use the same users, catalog and frozen rankings. The primary mean counts users without an eligible future purchase as zero. Each comparison file includes all seven methods and the short-history subgroup. These results belong to the June development cohort. The GSB v2 final benchmark uses a separate 433-user cohort.
 
 - [30-day comparison](results/dev_30d/comparison.json) and [90-day comparison](results/dev_90d/comparison.json) give full-precision values.
 - [30-day course baselines](results/dev_30d/metrics.json) and [90-day course baselines](results/dev_90d/metrics.json) are the starter's original aggregate outputs.
@@ -38,3 +38,7 @@ python inspect_ranks.py --data-dir "/path/to/FAR-Trans" --results rerun
 Compare `groups` in the generated `rerun/live/experiment.json` and `rerun/days90/analysis.json` with the two published comparison files. To replay a prior local run, use `python run.py` with the same data and baseline, a fresh output directory and `--replay` pointing to that run's `profiles.jsonl`. Prompts, generated profiles and user-level rankings stay in the local run directory.
 
 The shared classical implementations come from the [course starter](https://github.com/dryjins/RecSys-LLMs/tree/main/project/far-trans). The [archived course comparison](scr/course_reference.md) identifies the separate, supplied LLM baselines. My experiment and verification scripts are in [scr](scr/).
+
+## Team final benchmark
+
+The GSB submission uses Qwen for the 16 users with one to three eligible pre-cutoff purchases and the course Latest Buy rule for the other 417. The matched template uses the same routing. [Run configuration, commands and official scores](../Team_Final/README.md)

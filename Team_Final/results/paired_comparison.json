@@ -1,0 +1,41 @@
+{
+  "all": {
+    "users": 433,
+    "team": 0.5022849182581365,
+    "control": 0.5028180461613639,
+    "delta": -0.0005331279032274573,
+    "paired_bootstrap_95": [
+      -0.0015993837096823723,
+      0.0
+    ],
+    "higher": 0,
+    "lower": 1,
+    "equal": 432
+  },
+  "one_to_three_prior_buys": {
+    "users": 16,
+    "team": 0.24943339877142348,
+    "control": 0.2638611726525166,
+    "delta": -0.014427773881093064,
+    "paired_bootstrap_95": [
+      -0.04328332164327919,
+      0.0
+    ],
+    "higher": 0,
+    "lower": 1,
+    "equal": 15
+  },
+  "more_than_three_prior_buys": {
+    "users": 417,
+    "team": 0.5119866552168593,
+    "control": 0.5119866552168593,
+    "delta": 0.0,
+    "paired_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "higher": 0,
+    "lower": 0,
+    "equal": 417
+  }
+}
