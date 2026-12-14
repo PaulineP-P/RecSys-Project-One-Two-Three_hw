@@ -10,6 +10,12 @@ We fixed both methods from the June development results before scoring the Septe
 
 The June named-profile experiment used Polina’s Ollama configuration. For the official run we used the same factual fields and prompt, with Valerii’s pinned Q8_0 runtime. Eight distinct prompts covered 16 short-history investors, with eight within-run cache hits. All eight responses passed the output checks. A blank, truncated or over-60-word response would use the named template; zero users required fallback. The other 417 received Latest Buy as their defined route. Greedy generation used seed 42, thinking disabled and a 192-token ceiling. No fine-tuning, external news or outside retrieval was used. [Frozen configuration](method.json) · [Measured run](results/run.json)
 
+## Why this LLM and this population
+
+Three buys was the median in the June development cohort of 10,404 investors with purchase histories. Including the median increased the number with later purchases from 113 to 150. We count every eligible prior Buy, including repeats. On those same 5,943 short histories the named Qwen profile scored 0.010194 versus 0.007768 without names. We retained the named LLM variant and kept Latest Buy as the strongest June classical baseline. The official matched template was the highest-scoring non-LLM comparison and serves as the direct test of the rewrite.
+
+The final [Qwen/Qwen3-1.7B-GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF) Q8_0 file has 1,720,574,976 parameter elements across 310 tensors. The June comparison used Ollama `qwen3:1.7b` (1.7B), and Anh’s separate pilot used `qwen2.5:1.5b` (1.54B). All fall below the course limit of eight billion parameters. The evidence applies to profile rewriting under this fixed TF-IDF scorer. The official cohort contains only 16 investors exposed to the rewrite.
+
 ## Official results
 
 | Method | Mean nDCG@10 on 433 GSB users | Evidence |

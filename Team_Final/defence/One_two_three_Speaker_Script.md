@@ -12,7 +12,7 @@ Imagine an investor who has bought just one stock. Could a short profile help us
 
 **0:30–1:15 · Polina Panasenkova**
 
-For the June study, I took investors whose entire eligible history contained one to three buys before the cutoff. For each investor, I gave both methods the same counts, names and catalog fields. The template lists those facts in a fixed order. The prompt asks Qwen3 to summarize the past buys in English, preserve the counts and stay within sixty words.
+Three was the median number of prior buys among June investors. We studied everyone with one to three purchases in their full history, including repeats. The template lists the counts, names and catalog fields directly. Qwen3 summarizes those same facts in up to sixty words.
 
 Each version becomes a search query. TF-IDF gives rare catalog words more weight. A cosine score measures how closely each asset description matches the profile. Sorting all 767 scores gives ten eligible asset IDs per investor.
 
@@ -68,11 +68,15 @@ The official evaluator scored our submitted Qwen method at 0.502285 and the matc
 
 **6:20–7:00 · Valerii Bobrov**
 
-Keep the asset names. Removing them from either profile hurt the June results. On the final test Qwen changed the order for all sixteen short histories. Yet the two methods tied on nDCG for 432 investors, and the template was higher for one. Our final result gives us no clear reason to pay for a rewrite when the same purchase facts are available in a template. Thank you. We are happy to take questions.
+In June, keeping asset names helped both profiles. On the official test, the rewrite changed every short-history list. Fifteen of those investors had identical scores and one scored lower with Qwen. For this short-history group and this TF-IDF ranker, we found no clear benefit from rewriting the same facts. Other ways of using an LLM remain open questions. Thank you.
 
 ## 7:00–10:00 · Questions
 
 Choose answers that address the panel’s questions.
+
+### Why one to three purchases?
+
+**Polina Panasenkova.** Three was the median across 10,404 June investors. Including the median gave us 150 buyers to evaluate instead of 113. We counted all eligible purchases before the cutoff, including repeats. We chose the threshold before the official test.
 
 ### Did you train a model or use news?
 
@@ -112,7 +116,7 @@ Choose answers that address the panel’s questions.
 
 ### What was the cost of the official model run?
 
-**Valerii Bobrov.** The frozen Qwen3-1.7B Q8_0 run used llama.cpp on CPU and took 74.65 seconds end to end. Sixteen short histories needed profiles. Eight prompted fresh model calls and eight reused identical prompts. All passed the checks, so zero users required a template fallback. June used Ollama.
+**Valerii Bobrov.** We chose the named Qwen profile on the June development set. The final model was Qwen3-1.7B Q8_0, with 1.72 billion parameters. The CPU run took 74.65 seconds. Eight unique prompts covered 16 investors, with zero fallbacks.
 
 ### How can the rankings change but the scores stay tied?
 

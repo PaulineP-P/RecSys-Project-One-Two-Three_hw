@@ -16,9 +16,9 @@ FAR-Trans records investor transactions and the assets available to buy [1]. Zha
 
 ## 2. Data and matched comparison
 
-The June study selected 5,943 of 10,404 warm users with one to three eligible pre-cutoff Buy events. Of these, 3,604 had one, 1,514 had two and 825 had three. We removed exact duplicates and reconstructed initial positions. We used the latest metadata available before 1 June and required a positive pre-cutoff closing price. This left 767 candidate assets.
+Three purchases was the median among 10,404 June investors with a purchase history. We included all 5,943 users with one to three eligible buys across their full prior history, counting repeats. Including the median raised the number of June buyers from 113 to 150. We fixed this rule before the official test. After excluding duplicates and reconstructed positions, we ranked 767 assets with metadata and a positive closing price before 1 June 2021.
 
-Both profiles use purchase counts, asset names, categories, subcategories, sectors, industries and markets. The template renders these fields directly. Qwen3-1.7B generates a profile of up to 60 words. Asset documents, vocabulary, raw term counts, smoothed IDF, L2 normalization and cosine similarity stay fixed. Ascending ISIN breaks score ties.
+Both profiles use purchase counts, asset names, categories, subcategories, sectors, industries and markets. The template renders these fields directly. Qwen/Qwen3-1.7B (1.7 billion parameters) writes up to 60 words. Asset documents, vocabulary, raw term counts, smoothed IDF, L2 normalization and cosine similarity stay fixed. Ascending ISIN breaks score ties.
 
 Distinct eligible assets bought in June form each investor’s target set. Repeat buys count. Binary nDCG@10 discounts later hits and divides by the best possible gain for the same targets. An investor without an eligible future buy contributes zero to the primary mean.
 
@@ -54,9 +54,9 @@ Removing asset names from the profile input reduced nDCG@10 for both methods. Th
 
 All intervals use 10,000 paired user bootstrap resamples, seed 42, and the 2.5th and 97.5th percentiles. A separate bootstrap grouped identical inputs for the original named comparison and likewise gave an interval spanning zero.
 
-### Why a recency rule wins here
+### Choosing the LLM variant on development data
 
-Latest Buy fills its ten slots with the investor’s most recent purchases, then with popular assets. All one to three historical purchases fit. It retrieved every repeat and 29 new pairs. Other June reference means on all users were 0.011025 for Latest Buy or Sell, 0.007717 for CBF and 0.004680 for Popularity.
+The named Qwen profile scored higher than the no-name variant on the same June users (0.010194 vs 0.007768), so we kept it for the short-history group. Latest Buy was the strongest June non-LLM baseline (0.011182). It ranks past buys by recency and fills open positions by popularity, retrieving all 64 repeats and 29 new pairs. Latest Buy or Sell scored 0.011025, CBF 0.007717 and Popularity 0.004680.
 
 June evidence: Panasenkova_Polina/results/dev_june_profiles.json. The script scr/check_june_profiles.py reconstructs the cohort from FAR-Trans and checks the saved Qwen rankings.
 
@@ -72,7 +72,7 @@ User 47 had bought a balanced fund and a corporate bond. A later money-market fu
 
 ### A repeat purchase and an unsupported citation
 
-Dinh Thi Hong Anh compared full history, Qwen2.5-1.5B and a latest-purchase-only template on the same 100 teaching users. Their scores were 0.029562, 0.010974 and 0.006131. Among the 11 buyers they were 0.268745, 0.099764 and 0.055741. Qwen minus full history was −0.0186 on all users (paired 95% interval [−0.0392, −0.0029]).
+Dinh Thi Hong Anh tested full history, Ollama qwen2.5:1.5b (1.54 billion parameters) and a latest-only template on 100 users. Their scores were 0.029562, 0.010974 and 0.006131. Among the 11 buyers they were 0.268745, 0.099764 and 0.055741. Qwen minus full history was −0.0186 on all users (paired 95% interval [−0.0392, −0.0029]).
 
 For user 870E814D, Piraeus was the last buy before the cutoff and one of two June targets. It ranked 1st in the latest-only template, 3rd with full history and 4th in the saved Qwen ranking. The other target, Ellaktor, missed all three top tens. Dividing the single rank-4 gain by the two-target ideal gives nDCG@10 of 0.26407.
 
@@ -90,7 +90,7 @@ Polina implemented the June sparse-user comparison, the asset-name ablation and 
 
 GSB v2 fixes 433 users and 785 assets at 1 September 2021. Every user made an eligible buy from June through August and bought at least three distinct eligible assets from 1 September through 30 October (60 days). All 433 have targets. Selection by future buying activity and a different horizon preclude a direct comparison of score levels with June.
 
-Before scoring, we fixed the named Qwen profile for one to three lifetime eligible prior buys and course Latest Buy for longer histories. The matched control substitutes only the deterministic named profile on the short branch. Both branches share the eligible catalog and ranking logic across conditions.
+Before scoring, we fixed the named Qwen profile for one to three observed prior buys and course Latest Buy for longer histories. The matched control substitutes only the deterministic named profile on the short branch. Both branches share the eligible catalog and ranking logic across conditions.
 
 | Method | Mean nDCG@10, 433 users |
 | --- | --- |
@@ -103,15 +103,15 @@ Before scoring, we fixed the named Qwen profile for one to three lifetime eligib
 | Course  ·  Popularity | 0.216381 |
 | Course  ·  CBF | 0.191892 |
 
-Table 2. The two team rows isolate the user-profile rewrite. A comparison with course Latest Buy also changes the short-history scorer. The supplied Encoder enriches asset descriptions and has its own original-text control.
+Table 2. The two team rows isolate the user-profile rewrite. A comparison with course Latest Buy also changes the short-history scorer. The course Encoder combines original and Qwen-rewritten asset descriptions using TF-IDF.
 
-Qwen minus template was −0.00053313 (95% paired user bootstrap [−0.00159938, 0], 10,000 resamples, seed 42). Of 433 user scores, 432 tied and one fell. Only 16 users qualified for the profile branch. Their mean was 0.249433 for Qwen and 0.263861 for the template. All 16 ordered lists changed and 14 changed membership. The other 417 received identical Latest Buy rankings. This one score change provides no evidence of a general benefit from rewriting profiles. The CPU run took 74.65 s, including 12.77 s of setup and checks. Eight distinct prompts generated eight responses, eight repeated prompts used the cache and no profile fell back. Training time was zero.
+The strongest non-LLM comparator was the matched template. Qwen scored 0.000533 lower (paired 95% interval [−0.001599, 0]) and 0.000552 above Latest Buy. Of 16 short-history investors, all 16 lists changed order and 14 changed membership. Qwen scored 0.249433 vs 0.263861 on these 16. One score fell and 15 tied. The other 417 shared Latest Buy. This test showed no gain from this particular rewrite. The small subgroup limits generalization. The CPU run took 74.65 s including 12.77 s of setup. Eight unique prompts and eight cache hits covered 16 users. Invalid outputs, fallbacks and training time were all zero.
 
 ### Reproducing and checking the scores
 
-Team_Final/predict.py and method.json specify Qwen3-1.7B Q8_0, llama.cpp b12904 on CPU, temperature 0, seed 42, thinking disabled and 192 output tokens. Empty, truncated or over-60-word output falls back to the named template. The generator reads pre-cutoff inputs with a zero-day target horizon.
+The final Qwen/Qwen3-1.7B-GGUF (Q8_0, 1,720,574,976 parameters) ran on CPU via llama.cpp b12904, temperature 0, seed 42, thinking off, 192-token limit. Empty, truncated or over-60-word output falls back to the named template. The generator reads pre-cutoff inputs with a zero-day target horizon.
 
-Each scored CSV has 4,330 rows. In Team_Final, predictions.csv maps to results/evaluator_team.json and results/matched_control.csv to results/evaluator_control.json. Both reports record prediction hashes. See results/paired_comparison.json for paired scores, results/run.json for hashes and timing, and the README for generation commands.
+In Team_Final, predictions.csv maps to results/evaluator_team.json and results/matched_control.csv to results/evaluator_control.json. Both files have 4,330 rows. The reports record CSV hashes. See results/run.json for timing and method.json for settings.
 
 [Generating code and scored files  ·  5ab1e4b0b4ffe741478c195bef6fc6860dcea7e9](https://github.com/PaulineP-P/RecSys-Project-One-Two-Three_hw/tree/5ab1e4b0b4ffe741478c195bef6fc6860dcea7e9)
 
