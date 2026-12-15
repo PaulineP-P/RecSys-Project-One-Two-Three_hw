@@ -1,0 +1,27 @@
+{
+  "user_prefix": "870E814D",
+  "cutoff": "2021-06-01",
+  "end_exclusive": "2021-07-01",
+  "source": "FAR-Trans transactions and as-of asset metadata. Source ranking for this example: recommendations_llm.csv, SHA-256 d42ac01ba2a25bfa76a35ad74550696a30e8ba2e2284096c1d63822cfb50c9d9.",
+  "reconstructed_prompt_rows": [
+    {"ISIN": "GRS015003007", "assetName": "ALPHA SERVICES AND HOLDINGS S.A.", "assetCategory": "Stock", "sector": "Financial Services", "n_buys": 28, "last_buy": "2021-05-11"},
+    {"ISIN": "GRS323003012", "assetName": "EUROBANK ERGASIAS SERVICES AND HOLDINGS S.A.", "assetCategory": "Stock", "sector": "Financial Services", "n_buys": 21, "last_buy": "2021-02-15"},
+    {"ISIN": "GRS014003032", "assetName": "PIRAEUS FINANCIAL HOLDINGS S.A.", "assetCategory": "Stock", "sector": "Financial Services", "n_buys": 19, "last_buy": "2021-05-31"},
+    {"ISIN": "GRS426003000", "assetName": "MOTOR OIL REFINERIES SA", "assetCategory": "Stock", "sector": "Energy", "n_buys": 11, "last_buy": "2021-05-20"},
+    {"ISIN": "GRS191213008", "assetName": "ELLAKTOR S.A. (CR)", "assetCategory": "Stock", "sector": "Industrials", "n_buys": 2, "last_buy": "2021-03-18"}
+  ],
+  "eligible_june_buys": ["GRS014003032", "GRS191213008"],
+  "historical_qwen_top10": [
+    "GRS015003007", "US38141G1040", "GRS004013009", "GRS014003032", "GRS323003012",
+    "FR0000131104", "GRS001003037", "FR0000120628", "US92826C8394", "DE0008404005"
+  ],
+  "validator_test_purpose": "This constructed response tests citation membership on the real input above. The original Qwen completion for this user is unavailable.",
+  "constructed_test_response": {
+    "observed_patterns": ["The recorded purchases include stocks in financial services."],
+    "supporting_assets": ["GRS014003032", "US38141G1040"],
+    "unknowns": []
+  },
+  "expected_validator_output": {
+    "parsed_ok": true, "invalid_ids": ["US38141G1040"], "fallback": false
+  }
+}
