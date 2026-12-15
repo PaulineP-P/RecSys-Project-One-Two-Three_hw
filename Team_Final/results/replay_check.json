@@ -1,0 +1,19 @@
+{
+  "experiment_commit": "5ab1e4b0b4ffe741478c195bef6fc6860dcea7e9",
+  "clean_cache": true,
+  "team_file_byte_identical": true,
+  "control_file_byte_identical": true,
+  "predictions_sha256": "fd2701de0001de29295b5d078e40ff755c04bc7b5a0a05a67b77db7aa6a9ce80",
+  "control_sha256": "406a0f549ad0d5b9b81b53b5d7f4e0b5be8f11a8724321876fac2f0c47a21978",
+  "cold_replay_seconds": 68.45330200000899,
+  "generation_counts": {
+    "long_users": 417,
+    "sparse_users": 16,
+    "generated": 8,
+    "invalid_generations": 0,
+    "fallback_users": 0,
+    "cache_hits": 8,
+    "ordered_top10_changed": 16,
+    "top10_set_changed": 14
+  }
+}

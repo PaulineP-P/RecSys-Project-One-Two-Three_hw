@@ -1,0 +1,7 @@
+# Keep the input to the evaluator byte-for-byte identical after Git checkout.
+*.csv -text
+*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.pdf binary
+*.pptx binary
