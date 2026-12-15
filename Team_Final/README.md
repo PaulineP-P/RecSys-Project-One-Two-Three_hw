@@ -2,7 +2,7 @@
 
 Team One Two Three · Valerii Bobrov, Polina Panasenkova, Dinh Thi Hong Anh
 
-The submitted file is [predictions.csv](predictions.csv). The official evaluator returned **0.5022849182581365 mean nDCG@10** across all 433 investors. The file has 4,330 data rows. All 433 have future purchases by the GSB v2 selection rule. [Raw evaluator output](results/evaluator_team.json)
+The file prepared for submission is [predictions.csv](predictions.csv). The official evaluator returned **0.5022849182581365 mean nDCG@10** across all 433 investors. The file has 4,330 data rows. All 433 have future purchases by the GSB v2 selection rule. [Raw evaluator output](results/evaluator_team.json)
 
 ## What generated the recommendations
 
@@ -15,6 +15,9 @@ The June named-profile experiment used Polina’s Ollama configuration. For the 
 Three buys was the median in the June development cohort of 10,404 investors with purchase histories. Including the median increased the number with later purchases from 113 to 150. We count every eligible prior Buy, including repeats. On those same 5,943 short histories the named Qwen profile scored 0.010194 versus 0.007768 without names. We retained the named LLM variant and kept Latest Buy as the strongest June classical baseline. The official matched template was the highest-scoring non-LLM comparison and serves as the direct test of the rewrite.
 
 The final [Qwen/Qwen3-1.7B-GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF) Q8_0 file has 1,720,574,976 parameter elements across 310 tensors. The June comparison used Ollama `qwen3:1.7b` (1.7B), and Anh’s separate pilot used `qwen2.5:1.5b` (1.54B). All fall below the course limit of eight billion parameters. The evidence applies to profile rewriting under this fixed TF-IDF scorer. The official cohort contains only 16 investors exposed to the rewrite.
+
+## Reading the comparison
+The team kept its original submission choice after the course allowed a non-LLM entry. The selection rationale uses the June study. September results measure the frozen choice. The June named template and Qwen rows hold inputs and ranking fixed. The official template uses the same long-history rule as the team model. A comparison with Latest Buy changes the scoring rule for short histories, so it cannot isolate the effect of Qwen.
 
 ## Official results
 

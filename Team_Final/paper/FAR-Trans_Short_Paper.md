@@ -8,15 +8,15 @@ HSE University · LLM4Rec final project · December 2026
 
 ## Abstract
 
-Can a language model turn one to three past purchases into a better top-ten ranking? On the June 2021 FAR-Trans development cohort, a Qwen3 profile and a fixed template saw the same transaction facts. Across 5,943 investors, the mean nDCG@10 difference was +0.000154 (paired 95% interval −0.000436 to +0.000782). Removing asset names lowered both scores. We kept the names and fixed the team method before evaluating the official 433-user GSB benchmark. The Qwen hybrid scored 0.502285 against 0.502818 for its matched template. A single investor accounted for the entire difference.
+Can a language model turn one to three past purchases into a better top-ten ranking? On the June 2021 FAR-Trans development cohort, a Qwen3 profile and a fixed template saw the same transaction facts. Across 5,943 investors, the mean nDCG@10 difference was +0.000154 (paired 95% interval −0.000436 to +0.000782). Withholding names from Qwen lowered its score by 23.8%. We kept the names and fixed the team method before evaluating the official 433-user GSB benchmark. The Qwen hybrid scored 0.502285 against 0.502818 for its matched template. A single investor accounted for the entire difference.
 
 ## 1. Research question and prior work
 
-FAR-Trans records investor transactions and the assets available to buy [1]. Zhang’s guided profile generation turns a user’s context into text for personalization [2]. LLM-Rec enriches item text through prompting [3]. The course’s supplied Encoder likewise rewrites asset descriptions. We change the investor profile, asking whether generated wording improves a fixed lexical scorer. A separate course example uses external news in a reranker [4].
+FAR-Trans records investor transactions and the assets available to buy [1]. Zhang’s guided profile generation turns a user’s context into text for personalization [2]. LLM-Rec enriches item text through prompting [3]. The course’s supplied Encoder likewise rewrites asset descriptions. We ask whether Qwen can emphasize distinctive asset terms in a short investor history and improve nDCG@10 over a fixed template. We use zero-shot inference without fine-tuning or the external news in the course example [4].
 
 ## 2. Data and matched comparison
 
-Three purchases was the median among 10,404 June investors with a purchase history. We included all 5,943 users with one to three eligible buys across their full prior history, counting repeats. Including the median raised the number of June buyers from 113 to 150. We fixed this rule before the official test. After excluding duplicates and reconstructed positions, we ranked 767 assets with metadata and a positive closing price before 1 June 2021.
+The 10,404 investors with a purchase history had a median of three buys before 1 June 2021. We included all 5,943 users with one to three eligible buys across their full prior history, counting repeats. Including the median raised the number of June buyers from 113 to 150. We fixed this rule before the official test. After excluding duplicates and reconstructed positions, we ranked 767 assets with metadata and a positive closing price before 1 June 2021.
 
 Both profiles use purchase counts, asset names, categories, subcategories, sectors, industries and markets. The template renders these fields directly. Qwen/Qwen3-1.7B (1.7 billion parameters) writes up to 60 words. Asset documents, vocabulary, raw term counts, smoothed IDF, L2 normalization and cosine similarity stay fixed. Ascending ISIN breaks score ties.
 
@@ -34,31 +34,33 @@ Distinct eligible assets bought in June form each investor’s target set. Repea
 
 ## 3. What changed the June ranking?
 
-Only 150 investors bought an eligible asset in June. They generated 188 distinct investor–asset pairs: 64 repeated an earlier purchase and 124 were new to that investor. Table 1 counts a hit once per pair. Its two nDCG columns also account for the positions of those hits.
+We scored the same 5,943 investors across all seven methods. In June, 150 bought at least one eligible asset. The other 5,793 contributed zero to the primary mean. The last column shows how the methods ranked purchases among those who bought an asset.
 
-| Method | All 5,943 | 150 buyers | Repeat / 64 | New / 124 |
-| --- | --- | --- | --- | --- |
-| Latest Buy | 0.01118177 | 0.443022 | 64 | 29 |
-| Template with names | 0.01003974 | 0.397774 | 63 | 21 |
-| Qwen3 with names | 0.01019424 | 0.403896 | 63 | 21 |
-| Template without names | 0.00616380 | 0.244210 | 51 | 15 |
-| Qwen3 without names | 0.00776761 | 0.307753 | 54 | 21 |
+| Method | All 5,943 | 150 buyers |
+| --- | --- | --- |
+| Latest Buy | 0.011182 | 0.443022 |
+| Latest Buy or Sell | 0.011025 | 0.436817 |
+| Named template | 0.010040 | 0.397774 |
+| Named Qwen3 profile | 0.010194 | 0.403896 |
+| Qwen3 without names | 0.007768 | 0.307753 |
+| Content-based filtering | 0.007717 | 0.305748 |
+| Popularity | 0.004680 | 0.185413 |
 
-Table 1. Mean nDCG@10 by user and number of relevant investor–asset pairs retrieved in the top ten. The 5,793 investors without June purchases contribute zero to the all-user column.
+Table 1. Mean nDCG@10 for June. The highlighted rows use the same facts, catalog and scoring algorithm.
 
-### Wording and asset names
+### Does the wording improve the ranking?
 
-With names, Qwen and the template hit 63 repeats and 21 new purchases each. Twelve users’ nDCG scores increased, 14 decreased and 5,917 tied. The mean advantage was +0.000154 [−0.000436, +0.000782]. The count of hits alone cannot tell whether the two methods retrieved the same assets at the same ranks.
+The named Qwen profile gained 0.000154 over the template. Twelve scores rose, 14 fell and 5,917 tied. The paired 95% interval [−0.000436, +0.000782] includes zero. We resampled investors 10,000 times with seed 42. A separate bootstrap grouping identical inputs also gave an interval spanning zero.
 
-Removing asset names from the profile input reduced nDCG@10 for both methods. The differences were −0.003876 [−0.005292, −0.002543] for the template and −0.002427 [−0.003790, −0.001094] for Qwen. Against the stripped template, the stripped Qwen profile gained +0.001604 [+0.000808, +0.002489]. This last comparison is exploratory. The asset documents retained their names in every condition.
+### Why keep names in the prompt?
 
-All intervals use 10,000 paired user bootstrap resamples, seed 42, and the 2.5th and 97.5th percentiles. A separate bootstrap grouped identical inputs for the original named comparison and likewise gave an interval spanning zero.
+Removing only the asset names from Qwen’s input lowered mean nDCG@10 by 0.002427 (23.8%), with a paired 95% interval of [−0.003790, −0.001094]. Names stayed in the asset catalog. Exact name matches could help a lexical scorer. This experiment measures the effect of supplying names and leaves the mechanism open.
 
-### Choosing the LLM variant on development data
+### How development evidence informed the submission
 
-The named Qwen profile scored higher than the no-name variant on the same June users (0.010194 vs 0.007768), so we kept it for the short-history group. Latest Buy was the strongest June non-LLM baseline (0.011182). It ranks past buys by recency and fills open positions by popularity, retrieving all 64 repeats and 29 new pairs. Latest Buy or Sell scored 0.011025, CBF 0.007717 and Popularity 0.004680.
+Latest Buy led in June. It puts recent buys first and fills open slots by popularity. We kept it as the classical benchmark and used it outside the short-history population. Among the two Qwen variants, the named version ranked higher. We fixed that version for the short-history group before scoring September and retained the same routing for the matched template.
 
-June evidence: Panasenkova_Polina/results/dev_june_profiles.json. The script scr/check_june_profiles.py reconstructs the cohort from FAR-Trans and checks the saved Qwen rankings.
+Evidence in Panasenkova_Polina/results includes dev_sparse_metrics.json, dev_llm_vs_template_statistics.json and dev_ablation_comparison.json.
 
 ## 4. What two pilot cases show
 
@@ -76,7 +78,7 @@ Dinh Thi Hong Anh tested full history, Ollama qwen2.5:1.5b (1.54 billion paramet
 
 For user 870E814D, Piraeus was the last buy before the cutoff and one of two June targets. It ranked 1st in the latest-only template, 3rd with full history and 4th in the saved Qwen ranking. The other target, Ellaktor, missed all three top tens. Dividing the single rank-4 gain by the two-target ideal gives nDCG@10 of 0.26407.
 
-Three of 100 original profiles cited an ISIN absent from the input, with zero parsing failures and zero template fallbacks. Only the aggregate counters and downstream rankings were available. A separately labeled validator test supplied US38141G1040 as a citation for 870E814D. That ISIN ranked 2nd as a recommendation and was absent from all five historical inputs. The raw citations for the three original failures and their effects on ranking remain unknown.
+Three of 100 original profiles cited an ISIN absent from the input, with zero parsing failures and zero template fallbacks. Only the aggregate counters and downstream rankings were available. The format check accepts a well-formed response even when it cites an unsupported asset. The raw citations for the three original failures and their effects on ranking remain unknown.
 
 ### Evidence and interpretation
 
@@ -84,13 +86,13 @@ Polina Panasenkova reviewed 12 named and 12 no-name summaries. Purchase counts s
 
 ### Contributions and verification
 
-Polina implemented the June sparse-user comparison, the asset-name ablation and the paired uncertainty estimates. Valerii pinned the CPU model, compared horizons and traced the rank-25 miss. Anh implemented the history ablation and checked the two-target example by hand. Automated checks reconstructed the June cohort, rescored the saved Qwen rankings, regenerated template scores, ran the citation test and scored both official CSVs with the course evaluator.
+Polina implemented the June sparse-user comparison, the asset-name ablation and the paired uncertainty estimates. Valerii pinned the CPU model, compared horizons and traced the rank-25 miss. Anh implemented the history ablation and checked the two-target example by hand. Automated checks reconstructed the June cohort, rescored the saved Qwen rankings, regenerated template scores, verified the published metrics and scored both official CSVs with the course evaluator.
 
 ## 5. Official GSB result and evidence
 
 GSB v2 fixes 433 users and 785 assets at 1 September 2021. Every user made an eligible buy from June through August and bought at least three distinct eligible assets from 1 September through 30 October (60 days). All 433 have targets. Selection by future buying activity and a different horizon preclude a direct comparison of score levels with June.
 
-Before scoring, we fixed the named Qwen profile for one to three observed prior buys and course Latest Buy for longer histories. The matched control substitutes only the deterministic named profile on the short branch. Both branches share the eligible catalog and ranking logic across conditions.
+Before scoring, we fixed the named Qwen profile for one to three observed prior buys and course Latest Buy for longer histories. The matched control substitutes only the deterministic named profile on the short branch. For a given investor, both variants use the same ranking algorithm and catalog.
 
 | Method | Mean nDCG@10, 433 users |
 | --- | --- |
@@ -103,9 +105,9 @@ Before scoring, we fixed the named Qwen profile for one to three observed prior 
 | Course  ·  Popularity | 0.216381 |
 | Course  ·  CBF | 0.191892 |
 
-Table 2. The two team rows isolate the user-profile rewrite. A comparison with course Latest Buy also changes the short-history scorer. The course Encoder combines original and Qwen-rewritten asset descriptions using TF-IDF.
+Table 2. The first two rows isolate the user-profile rewrite. A comparison with course Latest Buy also changes the short-history scorer. The course Encoder combines original and Qwen-rewritten asset descriptions using TF-IDF.
 
-The strongest non-LLM comparator was the matched template. Qwen scored 0.000533 lower (paired 95% interval [−0.001599, 0]) and 0.000552 above Latest Buy. Of 16 short-history investors, all 16 lists changed order and 14 changed membership. Qwen scored 0.249433 vs 0.263861 on these 16. One score fell and 15 tied. The other 417 shared Latest Buy. This test showed no gain from this particular rewrite. The small subgroup limits generalization. The CPU run took 74.65 s including 12.77 s of setup. Eight unique prompts and eight cache hits covered 16 users. Invalid outputs, fallbacks and training time were all zero.
+The named template led on GSB. Qwen scored 0.000533 lower (paired 95% interval [−0.001599, 0]) and 0.000552 above Latest Buy. Only 16 investors had short histories. Their mean was 0.249433 for Qwen versus 0.263861 for the template. All 16 lists changed order, and 14 changed membership. One score fell and 15 tied. The other 417 received identical rankings. This comparison shows no clear benefit from rewriting these short histories under TF-IDF. The small number of affected investors limits generalization. The CPU run took 74.65 s including 12.77 s of setup. Eight unique prompts and eight cache hits covered 16 users. Invalid outputs, fallbacks and training time were all zero.
 
 ### Reproducing and checking the scores
 
@@ -123,4 +125,4 @@ python predict.py --course-dir "$GSB" --data-dir "$DATA" --weights "$GGUF" \
     --server "$SERVER" --output rerun
 ```
 
-[Submitted predictions](../predictions.csv) · [Team evaluator output](../results/evaluator_team.json) · [Control predictions](../results/matched_control.csv) · [Control evaluator output](../results/evaluator_control.json) · [Paired comparison](../results/paired_comparison.json) · [Run manifest](../results/run.json) · [Method settings](../method.json)
+[Team predictions](../predictions.csv) · [Team evaluator output](../results/evaluator_team.json) · [Control predictions](../results/matched_control.csv) · [Control evaluator output](../results/evaluator_control.json) · [Paired comparison](../results/paired_comparison.json) · [Run manifest](../results/run.json) · [Method settings](../method.json)
