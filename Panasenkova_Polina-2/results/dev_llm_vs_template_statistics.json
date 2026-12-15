@@ -1,0 +1,247 @@
+{
+  "metadata": {
+    "generated_utc": "2026-12-01T21:18:22.807013+00:00",
+    "script": "hw3_analysis/hw3_statistics.py",
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "git_head": "0f2e5ee65104b6f1da321f1ffeec492c6a5886d9",
+    "data_dir": "${FAR_TRANS_DATA}",
+    "artifacts_dir": "outputs/llm_sparse_full",
+    "data_sha256": {
+      "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+      "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+      "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+      "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+    },
+    "cutoff": "2021-06-01",
+    "end_exclusive": "2021-07-01",
+    "evaluated_users": 5943,
+    "nonempty_truth_users": 150,
+    "empty_truth_users": 5793,
+    "seed": 42,
+    "resamples": 10000,
+    "estimand": "user-weighted mean of paired per-user nDCG@10 differences (llm_tfidf - template_tfidf)",
+    "crosscheck_max_abs_diff_vs_per_user_json": 0.0
+  },
+  "metrics": {
+    "popularity": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "empty_truth_users": 5793,
+      "ndcg_at_10": 0.004679783856220937,
+      "ndcg_at_10_nonempty": 0.18541303638347353
+    },
+    "cbf": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "empty_truth_users": 5793,
+      "ndcg_at_10": 0.00771702208605191,
+      "ndcg_at_10_nonempty": 0.30574841504937667
+    },
+    "latest_buy": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "empty_truth_users": 5793,
+      "ndcg_at_10": 0.011181769123490426,
+      "ndcg_at_10_nonempty": 0.4430216926726907
+    },
+    "latest_buy_or_sell": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "empty_truth_users": 5793,
+      "ndcg_at_10": 0.011025156467850338,
+      "ndcg_at_10_nonempty": 0.4368166992562302
+    },
+    "template_tfidf": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "empty_truth_users": 5793,
+      "ndcg_at_10": 0.0100397387743859,
+      "ndcg_at_10_nonempty": 0.39777445024116936
+    },
+    "llm_tfidf": {
+      "users": 5943,
+      "nonempty_truth_users": 150,
+      "empty_truth_users": 5793,
+      "ndcg_at_10": 0.010194235881789172,
+      "ndcg_at_10_nonempty": 0.403895625636487
+    }
+  },
+  "improvement_llm_over_template": {
+    "all_users": {
+      "llm_tfidf": 0.010194235881789172,
+      "template_tfidf": 0.0100397387743859,
+      "absolute_improvement": 0.000154497107403272,
+      "relative_improvement_fraction": 0.015388558494911848,
+      "relative_improvement_percent": 1.5388558494911848
+    },
+    "nonempty_truth": {
+      "llm_tfidf": 0.403895625636487,
+      "template_tfidf": 0.39777445024116936,
+      "absolute_improvement": 0.006121175395317646,
+      "relative_improvement_fraction": 0.015388558494911872,
+      "relative_improvement_percent": 1.5388558494911873
+    }
+  },
+  "paired_llm_vs_template": {
+    "all_users": {
+      "wins": 12,
+      "losses": 14,
+      "ties": 5917,
+      "users": 5943,
+      "mean_difference": 0.00015449710740327087
+    },
+    "nonempty_truth": {
+      "wins": 12,
+      "losses": 14,
+      "ties": 124,
+      "users": 150,
+      "mean_difference": 0.006121175395317589
+    }
+  },
+  "bootstrap_user": {
+    "all_users": {
+      "point_estimate": 0.00015449710740327087,
+      "ci95_low": -0.00043596797311278094,
+      "ci95_high": 0.0007819022851889178,
+      "bootstrap_mean": 0.00015845196237055642,
+      "bootstrap_se": 0.00031246488378175333,
+      "resamples": 10000,
+      "seed": 42,
+      "n_units": 5943,
+      "method": "paired user bootstrap (users resampled with replacement)"
+    },
+    "nonempty_truth": {
+      "point_estimate": 0.006121175395317589,
+      "ci95_low": -0.0173644238928116,
+      "ci95_high": 0.029594725096632926,
+      "bootstrap_mean": 0.005976472324544482,
+      "bootstrap_se": 0.012109195816517657,
+      "resamples": 10000,
+      "seed": 42,
+      "n_units": 150,
+      "method": "paired user bootstrap (users resampled with replacement)"
+    }
+  },
+  "bootstrap_cluster": {
+    "all_users": {
+      "point_estimate": 0.00015449710740327087,
+      "ci95_low": -0.0005008709137125423,
+      "ci95_high": 0.0008584284200918556,
+      "bootstrap_mean": 0.0001584157179297507,
+      "bootstrap_se": 0.00033621974351065453,
+      "resamples": 10000,
+      "seed": 42,
+      "n_clusters": 942,
+      "n_users": 5943,
+      "cluster_size_min": 1,
+      "cluster_size_max": 1334,
+      "cluster_size_mean": 6.308917197452229,
+      "method": "cluster bootstrap: resample whole factual_input clusters with replacement; include every user in each drawn cluster; user-weighted numerator/denominator"
+    },
+    "nonempty_truth": {
+      "point_estimate": 0.006121175395317591,
+      "ci95_low": -0.017815328374859413,
+      "ci95_high": 0.03155124937603293,
+      "bootstrap_mean": 0.006477057184667043,
+      "bootstrap_se": 0.012690394081517993,
+      "resamples": 10000,
+      "seed": 42,
+      "n_clusters": 95,
+      "n_users": 150,
+      "cluster_size_min": 1,
+      "cluster_size_max": 12,
+      "cluster_size_mean": 1.5789473684210527,
+      "method": "cluster bootstrap: resample whole factual_input clusters with replacement; include every user in each drawn cluster; user-weighted numerator/denominator"
+    }
+  },
+  "cluster_info": {
+    "all_users": {
+      "n_users": 5943,
+      "n_clusters": 942,
+      "singleton_clusters": 575,
+      "cluster_size_min": 1,
+      "cluster_size_max": 1334,
+      "cluster_size_mean": 6.308917197452229,
+      "largest_cluster_share": 0.22446575803466262
+    },
+    "nonempty_truth": {
+      "n_users": 150,
+      "n_clusters": 95
+    }
+  },
+  "by_buy_count": {
+    "1": {
+      "buy_count": 1,
+      "cohort_users": 3604,
+      "nonempty_truth_users": 68,
+      "empty_truth_users": 3536,
+      "means_all_users": {
+        "popularity": 0.0033640506236687112,
+        "cbf": 0.005133991153617666,
+        "latest_buy": 0.007546254381349448,
+        "latest_buy_or_sell": 0.00752250770733294,
+        "template_tfidf": 0.00691047714453819,
+        "llm_tfidf": 0.006943200982109712
+      },
+      "means_nonempty": {
+        "popularity": 0.1782946830544417,
+        "cbf": 0.2721015311417364,
+        "latest_buy": 0.3999514822115207,
+        "latest_buy_or_sell": 0.39869290848864575,
+        "template_tfidf": 0.36625528866052404,
+        "llm_tfidf": 0.3679896520518147
+      },
+      "llm_minus_template_all_users": 3.2723837571521815e-05,
+      "llm_minus_template_nonempty": 0.001734363391290683
+    },
+    "2": {
+      "buy_count": 2,
+      "cohort_users": 1514,
+      "nonempty_truth_users": 45,
+      "empty_truth_users": 1469,
+      "means_all_users": {
+        "popularity": 0.005692921827110496,
+        "cbf": 0.010299852648147487,
+        "latest_buy": 0.014322865875121896,
+        "latest_buy_or_sell": 0.01412547058707634,
+        "template_tfidf": 0.012680670377881561,
+        "llm_tfidf": 0.01253859702923568
+      },
+      "means_nonempty": {
+        "popularity": 0.19153519213878423,
+        "cbf": 0.3465328202065621,
+        "latest_buy": 0.4818848652207679,
+        "latest_buy_or_sell": 0.4752436104185239,
+        "template_tfidf": 0.42663411004694846,
+        "llm_tfidf": 0.421854131161396
+      },
+      "llm_minus_template_all_users": -0.00014207334864588077,
+      "llm_minus_template_nonempty": -0.004779978885552483
+    },
+    "3": {
+      "buy_count": 3,
+      "cohort_users": 825,
+      "nonempty_truth_users": 37,
+      "empty_truth_users": 788,
+      "means_all_users": {
+        "popularity": 0.008568282864937823,
+        "cbf": 0.014261068158149249,
+        "latest_buy": 0.02129907172798259,
+        "latest_buy_or_sell": 0.020636878354391573,
+        "template_tfidf": 0.01886336115775405,
+        "llm_tfidf": 0.020094074671135546
+      },
+      "means_nonempty": {
+        "popularity": 0.19104955036685686,
+        "cbf": 0.31798327649927377,
+        "latest_buy": 0.47491173447528745,
+        "latest_buy_or_sell": 0.4601466119560283,
+        "template_tfidf": 0.4206019717607323,
+        "llm_tfidf": 0.4480435568564007
+      },
+      "llm_minus_template_all_users": 0.001230713513381495,
+      "llm_minus_template_nonempty": 0.027441585095668408
+    }
+  }
+}
