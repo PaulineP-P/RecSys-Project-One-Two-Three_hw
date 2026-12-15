@@ -1,0 +1,88 @@
+{
+  "split": "June development",
+  "cutoff_inclusive": "2021-06-01",
+  "end_exclusive": "2021-07-01",
+  "cohort_users": 5943,
+  "nonempty_truth_users": 150,
+  "eligible_assets": 767,
+  "target_user_asset_pairs": {
+    "repeat": 64,
+    "new": 124
+  },
+  "methods": {
+    "latest_buy": {
+      "hits_at_10": {
+        "repeat": 64,
+        "new": 29
+      },
+      "mean_ndcg_at_10": 0.011181769123490426,
+      "mean_ndcg_at_10_nonempty": 0.44302169267269065
+    },
+    "template_tfidf": {
+      "hits_at_10": {
+        "repeat": 63,
+        "new": 21
+      },
+      "mean_ndcg_at_10": 0.0100397387743859,
+      "mean_ndcg_at_10_nonempty": 0.3977744502411694
+    },
+    "llm_tfidf": {
+      "hits_at_10": {
+        "repeat": 63,
+        "new": 21
+      },
+      "mean_ndcg_at_10": 0.010194235881789172,
+      "mean_ndcg_at_10_nonempty": 0.403895625636487
+    },
+    "llm_tfidf_no_names": {
+      "hits_at_10": {
+        "repeat": 54,
+        "new": 21
+      },
+      "mean_ndcg_at_10": 0.007767613929421775,
+      "mean_ndcg_at_10_nonempty": 0.3077528638836908
+    },
+    "template_no_names": {
+      "hits_at_10": {
+        "repeat": 51,
+        "new": 15
+      },
+      "mean_ndcg_at_10": 0.006163796921082402,
+      "mean_ndcg_at_10_nonempty": 0.24420963401328477
+    }
+  },
+  "bootstrap": {
+    "unit": "paired users, all cohort members",
+    "seed": 42,
+    "resamples": 10000,
+    "interval": "percentile 95%",
+    "metric": "mean nDCG@10 difference"
+  },
+  "contrasts": {
+    "llm_tfidf minus template_tfidf": {
+      "point_estimate": 0.00015449710740327087,
+      "ci95_low": -0.00043596797311278094,
+      "ci95_high": 0.0007819022851889178
+    },
+    "llm_tfidf_no_names minus llm_tfidf": {
+      "point_estimate": -0.0024266219523673967,
+      "ci95_low": -0.0037903799970759673,
+      "ci95_high": -0.0010941641938520658
+    },
+    "template_no_names minus template_tfidf": {
+      "point_estimate": -0.0038759418533034994,
+      "ci95_low": -0.005292219112286016,
+      "ci95_high": -0.002542685387928178
+    },
+    "llm_tfidf_no_names minus template_no_names": {
+      "point_estimate": 0.001603817008339374,
+      "ci95_low": 0.0008084942004413929,
+      "ci95_high": 0.0024894960427427914
+    },
+    "latest_buy minus llm_tfidf": {
+      "point_estimate": 0.0009875332417012537,
+      "ci95_low": 9.690257013815129e-05,
+      "ci95_high": 0.0019019025991293661
+    }
+  }
+}
