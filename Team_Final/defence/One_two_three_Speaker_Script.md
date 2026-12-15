@@ -1,74 +1,76 @@
 # FAR-Trans defence script
 
-Team One Two Three. The nine slides take 7 minutes, including speaker handovers. Reserve the final 3 minutes for questions.
+Team One Two Three. The ten slides take 7 minutes, including speaker handovers. Reserve the final 3 minutes for questions.
 
 ## 1. Can a better description improve the top ten?
 
-**0:00–0:30 · Dinh Thi Hong Anh**
+**0:00–0:28 · Dinh Thi Hong Anh**
 
-Imagine an investor who has bought one stock. Could a language model turn that single purchase into a better search query? We tested this by comparing a Qwen summary with a fixed template. We scored each top ten against all eligible assets the investor bought over the following month. Here is why we chose short histories.
+Imagine an investor who has bought just one stock. Could Qwen turn that purchase into a better search query than a simple template? We tested this by ranking ten assets and checking which ones the investor later bought. Polina will explain why we focused on short histories.
 
-## 2. Why study one to three purchases?
+## 2. Why only 16 of 433?
 
-**0:30–1:15 · Polina Panasenkova**
+**0:28–1:25 · Polina Panasenkova**
 
-Among 10,404 investors with purchase histories, the median was three buys. We took everyone up to that median. Three purchases of the same fund count as three. A person with ten buys falls outside this June study. We used the entire available history before June first.
+In June, we started with 10,404 investors who had bought at least one asset. The median was three purchases. We included everyone up to that median, counting repeat buys across their entire history. That gave us 5,943 people, or 57 percent.
 
-We expected Qwen might emphasize distinctive details when evidence was scarce. We gave both methods the same names, counts and metadata. We used pretrained Qwen with no fine-tuning or news. It writes one paragraph. The ranking algorithm selects the assets.
+We fixed this rule before the official test. The September benchmark selected active investors. Each had bought something in June through August and bought at least three different assets in the next sixty days. Only sixteen had short histories before September. We still ranked assets for all 433. Future purchases determined eligibility and scoring. Our model saw only past data.
 
-## 3. From one purchase to ten recommendations
+## 3. Who chooses the ten assets?
 
-**1:15–2:00 · Polina Panasenkova**
+**1:25–2:00 · Polina Panasenkova**
 
-One investor bought Aegean Airlines stock. The template lists those facts. We asked Qwen to summarize them in up to sixty words. Here is its actual response. The course Encoder rewrites descriptions of assets. We changed how the investor’s history was written.
+We thought Qwen might highlight useful details when there is very little history. Both methods get the same purchase counts, names and catalog fields. The template lists those facts. We ask pretrained Qwen to write up to sixty words using only those facts. There is no fine-tuning or news feed. The same ranking algorithm then selects ten assets for each profile.
 
-TF-IDF gives rare catalog terms more weight. We compare each profile with all 767 asset descriptions by cosine similarity, sort the scores and keep the first ten. Both lists started with the stock and a corporate bond. The third recommendation changed.
+## 4. One purchase of Aegean Airlines stock
 
-## 4. Which comparison answers our question?
+**2:00–2:37 · Polina Panasenkova**
 
-**2:00–2:50 · Polina Panasenkova**
+Here is an actual response for an investor who bought Aegean Airlines stock once. Qwen describes the investor’s history. The course Encoder rewrites asset descriptions.
 
-Of the 5,943 investors, 150 bought an eligible asset in June. The others contributed zero. Our metric, nDCG at ten, rewards placing assets they bought near the top.
+TF-IDF gives rare catalog terms more weight. We compare the profile with all 767 June assets using cosine similarity, sort and take the top ten. Both lists started with the stock and a corporate bond. The third recommendation changed.
 
-Latest Buy ranked highest. It places recent purchases first and fills remaining slots with popular assets. To isolate the effect of writing the profile, compare Qwen with the template. The same people, catalog and scoring rule give a difference of about 0.00015. The confidence interval includes zero, so we found no clear gain.
+## 5. What does the June comparison tell us?
 
-## 5. What did removing names change?
+**2:37–3:17 · Polina Panasenkova**
 
-**2:50–3:40 · Polina Panasenkova**
+Only 150 of the 5,943 investors bought an eligible asset in June. The rest scored zero. Our metric rewards ranking actual purchases near the top. Latest Buy performed best overall. It puts past purchases first and fills open positions by popularity.
 
-We then asked a different question. Which facts should the profile keep? We removed asset names only from the facts given to Qwen. Its score fell by almost twenty-four percent. The asset catalog still contained the names.
+To isolate the rewrite, compare Qwen with the template. The difference was about 0.00015. The confidence interval includes zero, so we found no clear gain.
 
-One possible explanation is that the exact company or fund name helps TF-IDF match the profile to the right security. This test tells us that names helped in our setup. It leaves the mechanism open. We kept the named version for the official test. Anh will show what happened in a separate pilot.
+## 6. Why did we keep asset names?
 
-## 6. An independent history-length check
+**3:17–3:50 · Polina Panasenkova**
 
-**3:40–4:30 · Dinh Thi Hong Anh**
+We removed names only from the facts given to Qwen. The catalog still contained them. The score fell by almost twenty-four percent. An exact name may help the profile match the same security in the catalog. We kept the named version for the official test because it performed better in June. Anh will show what happened in her pilot.
 
-My pilot used a different Qwen model and a fixed group of 100 investors. Eleven bought an eligible asset. The full-history template scored 0.0296, followed by Qwen at 0.0110. Cutting the template to one purchase gave 0.0061. For these investors, keeping their earlier purchases helped.
+## 7. What happens when the history is shorter?
 
-I also counted a separate kind of error. The audit recorded three profiles out of a hundred that cited an asset identifier missing from the input. All hundred passed the format check. We cannot isolate how those three affected ranking. Valerii traced one purchase all the way down the ranked list.
+**3:50–4:28 · Dinh Thi Hong Anh**
 
-## 7. The target at rank 25
+My separate pilot used 100 investors and Qwen 2.5. Eleven bought an eligible asset in June. The full-history template scored highest, followed by Qwen and then the latest-only template.
 
-**4:30–5:15 · Valerii Bobrov**
+Three generated profiles cited an asset identifier missing from the input. All passed the format check. We cannot tell how those errors affected ranking. Valerii will show how a ranking can change without improving the score.
 
-This investor had bought a balanced fund and a corporate bond. On June second they bought a money-market fund. With my fixed template, that fund was 171st in the catalog. A Qwen profile moved it to 25th.
+## 8. A purchase outside the top ten
 
-That is a real change, but top-ten scoring gives it zero credit. Even a perfect tie-break would leave it at rank 24. I kept all the recommendations fixed when I extended the window from 30 to 90 days. The two methods tied on both windows, with 11 buyers in the first and 20 in the second.
+**4:28–5:05 · Valerii Bobrov**
 
-## 8. The official test and the matched control
+This investor bought a balanced fund and a corporate bond. Later they bought a money-market fund. It ranked 171st with the template and 25th with Qwen. Twenty-three assets scored strictly higher. Even the best tie-break could only move it to 24th. Both methods missed that purchase. Extending the evaluation from thirty to ninety days also left the two pilot methods tied.
 
-**5:15–6:20 · Valerii Bobrov**
+## 9. What does the official score measure?
 
-The instructor selected 433 active investors. Each bought at least three different assets in the following sixty days. That condition concerns future purchases. Our rule counts past purchases. Only sixteen had short histories and received Qwen profiles. Both methods used Latest Buy for the other 417.
+**5:05–6:16 · Valerii Bobrov**
 
-Before official scoring we fixed the version with names. The same rule with a template scored 0.502818. Qwen scored 0.502285. Latest Buy alone scored 0.501732. The difference between the first two rows isolates the rewrite. The much larger gap to the course Encoder also reflects our use of Latest Buy for most investors.
+The official evaluator checked ten distinct assets for each of the 433 investors and averaged their nDCG scores. Our team method scored 0.502285. It uses Qwen for the sixteen short histories and Latest Buy for the other 417. The matched template scored 0.502818. Those two rows differ only in how we write the short profiles.
 
-## 9. What can we conclude?
+Because 417 lists are identical, the overall gap is small by design. We kept the method chosen before the official test. The comparison with Latest Buy alone measures a different change, since it also changes the ranking algorithm for the sixteen.
 
-**6:20–7:00 · Valerii Bobrov**
+## 10. What can we conclude about the 16?
 
-For those sixteen investors, Qwen changed every ordered list. Fifteen scores stayed the same and one fell. This small group gives us limited evidence. We found no clear improvement from rewriting short histories with Qwen and this TF-IDF ranker. In June, preserving asset names helped. Those are the two findings we can defend. Thank you.
+**6:16–7:00 · Valerii Bobrov**
+
+Among the sixteen investors, Qwen changed all sixteen ordered lists. Fifteen scores stayed the same and one fell. The mean was 0.2494 with Qwen and 0.2639 with the template. One investor accounts for the entire gap. We found no clear benefit from rewriting these short histories under TF-IDF. Sixteen cases give us limited evidence about other investors. Thank you.
 
 ## 7:00–10:00 · Questions
 
@@ -76,7 +78,7 @@ Choose answers that address the panel’s questions.
 
 ### Why one to three purchases?
 
-**Polina Panasenkova.** Three was the median across 10,404 June investors. Including the median gave us 150 buyers to evaluate instead of 113. We counted all eligible purchases before the cutoff, including repeats. We chose the threshold before the official test.
+**Polina Panasenkova.** Three was the median. Including investors at the median gave us 150 June buyers instead of 113. That was a development decision. We counted all earlier buys, including repeats. An investor with ten purchases belongs to the longer-history group.
 
 ### Did you train a model or use news?
 
@@ -88,15 +90,15 @@ Choose answers that address the panel’s questions.
 
 ### What exactly did the prompt say?
 
-**Polina Panasenkova.** It begins “Write a factual English summary of this investor's past Buy transactions.” It asks for supplied facts only, every purchase count and at most 60 words. It disallows identifiers and inferred preferences. The saved Aegean example on slide 3 shows a real response.
+**Polina Panasenkova.** It begins “Write a factual English summary of this investor's past Buy transactions.” It asks for supplied facts only, every purchase count and at most 60 words. It disallows identifiers and inferred preferences. The saved Aegean example on slide 4 shows a real response.
 
-### Why does Latest Buy also find new assets?
+### Did you use future purchases to predict the past?
 
-**Valerii Bobrov.** The course rule starts with distinct previously purchased assets in recency order. When that yields fewer than ten, it fills the remaining positions with assets popular before the cutoff. These can be first-time purchases for that investor.
+**Valerii Bobrov.** The course supplied the list of 433 investors. Our generator used a zero-day target window and features strictly before 1 September. The evaluator compared our rankings with purchases from 1 September through 30 October.
 
-### Why do the official scores look much larger than the June scores?
+### Why study a group of only sixteen?
 
-**Valerii Bobrov.** In June only 150 of 5,943 investors bought an eligible asset in the next 30 days, and all others contributed zero. The official 60-day cohort selects investors with at least three distinct future buys. Compare methods within each cohort. The two means answer different questions.
+**Polina Panasenkova.** Our original June study covered 5,943 short histories, with 150 buyers in the outcome window. GSB selected more active buyers at a later cutoff. We kept our original rule to test the same question. Sixteen cases limit the strength of the official evidence.
 
 ### Why keep Qwen when the official template scores higher?
 
@@ -110,9 +112,9 @@ Choose answers that address the panel’s questions.
 
 **Dinh Thi Hong Anh.** The June pilot recorded three affected users among one hundred valid profiles. The outputs were kept. The individual raw replies are unavailable for fresh inspection, and the audit did not isolate their effect on ranking.
 
-### What did your team contribute?
+### Why is the gap so small across all 433 users?
 
-**Dinh Thi Hong Anh.** We tested a user-side encoder against a same-input template, isolated the contribution of asset names and traced rank changes back to observed purchases. The course Encoder rewrites assets. Our experiment tests the investor text with a fixed catalog.
+**Valerii Bobrov.** The other 417 investors have zero paired difference. The mean gap for the sixteen is −0.014428. Multiplying it by 16 divided by 433 gives −0.000533 overall. The 95% interval reaches zero.
 
 ### What was the cost of the official model run?
 
